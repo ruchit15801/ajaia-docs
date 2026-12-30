@@ -1,0 +1,9 @@
+Walkthrough Video URL:
+[Paste your 3-5 minute unlisted Loom or YouTube video URL here before submitting]
+
+Suggested 3-5 minute walkthrough outline:
+1. Workspace overview: Owned by me vs Shared with me tabs, seeded accounts, creating and renaming a document.
+2. Rich-text editing and persistence: Headings (H1-H3), bold, italic, underline, lists, autosave, and refresh persistence.
+3. File import workflow: Uploading a .md or .docx file into a new document and appending a .txt file into an existing draft (plus showing error handling on an unsupported file type).
+4. Sharing and permissions: Sharing a document with Maya as Viewer, switching accounts in the header to verify read-only mode, upgrading Maya to Editor to verify edits, and switching to Liam to verify denied access.
+5. Engineering tradeoffs and AI workflow: Mention SQLite persistence, HTML sanitization, what was deprioritized (CRDT real-time cursors, version history), and where AI output was adjusted (autosave flush, strict sanitizer, Windows start script).
