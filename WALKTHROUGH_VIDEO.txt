@@ -1,5 +1,5 @@
 Walkthrough Video URL:
-[Paste your 3-5 minute unlisted Loom or YouTube video URL here before submitting]
+https://drive.google.com/file/d/17E-6K0cKV0urP-c9sNASGGhkzLW6wvCa/view?usp=drivesdk
 
 Project & Submission Links:
 - Live Deployment URL: https://ajaia-docs-14v2.onrender.com

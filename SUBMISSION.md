@@ -7,7 +7,7 @@ Candidate: Ruchit Lukhi (ruchit.15801@gmail.com)
 - **Live Deployment URL:** https://ajaia-docs-14v2.onrender.com
 - **GitHub Repository:** https://github.com/ruchit15801/ajaia-docs
 - **Google Drive Folder (Source, Docs, and Notes):** https://drive.google.com/drive/folders/1IrM4TcqiT099xB3rxkRnbOOeN7qu9RZF
-- **Walkthrough Video URL:** [Pending — paste your 3-5 minute unlisted Loom or YouTube video URL here before submitting]
+- **Walkthrough Video URL:** https://drive.google.com/file/d/17E-6K0cKV0urP-c9sNASGGhkzLW6wvCa/view?usp=drivesdk
 
 *(All deliverables listed in the prompt are inside the Google Drive folder: full source code, `README.md`, `ARCHITECTURE.md`, `AI_WORKFLOW.md`, `SUBMISSION.md`, and `WALKTHROUGH_VIDEO.txt`.)*
 
