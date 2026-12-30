@@ -1,6 +1,11 @@
 Walkthrough Video URL:
 [Paste your 3-5 minute unlisted Loom or YouTube video URL here before submitting]
 
+Project & Submission Links:
+- Live Deployment URL: https://ajaia-docs-14v2.onrender.com
+- GitHub Repository: https://github.com/ruchit15801/ajaia-docs
+- Google Drive Folder: https://drive.google.com/drive/folders/1IrM4TcqiT099xB3rxkRnbOOeN7qu9RZF
+
 Suggested 3-5 minute walkthrough outline:
 1. Workspace overview: Owned by me vs Shared with me tabs, seeded accounts, creating and renaming a document.
 2. Rich-text editing and persistence: Headings (H1-H3), bold, italic, underline, lists, autosave, and refresh persistence.
