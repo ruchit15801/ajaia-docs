@@ -1,21 +1,19 @@
-# Ajaia Docs: Full Stack Product Engineer Submission
+# Ajaia Docs submission
 
 Candidate: Ruchit Lukhi (ruchit.15801@gmail.com)
 
-## Submission Links
+## Links
 
-- **Live Deployment URL:** https://ajaia-docs-14v2.onrender.com
-- **GitHub Repository:** https://github.com/ruchit15801/ajaia-docs
-- **Google Drive Folder (Source, Docs, and Notes):** https://drive.google.com/drive/folders/1IrM4TcqiT099xB3rxkRnbOOeN7qu9RZF
-- **Walkthrough Video URL:** https://drive.google.com/file/d/17E-6K0cKV0urP-c9sNASGGhkzLW6wvCa/view?usp=drivesdk
+- Live deployment: https://ajaia-docs-14v2.onrender.com
+- Walkthrough video: https://drive.google.com/file/d/17E-6K0cKV0urP-c9sNASGGhkzLW6wvCa/view?usp=drivesdk
+- Google Drive folder: https://drive.google.com/drive/folders/1IrM4TcqiT099xB3rxkRnbOOeN7qu9RZF
+- GitHub repository: https://github.com/ruchit15801/ajaia-docs
 
-*(All deliverables listed in the prompt are inside the Google Drive folder: full source code, `README.md`, `ARCHITECTURE.md`, `AI_WORKFLOW.md`, `SUBMISSION.md`, and `WALKTHROUGH_VIDEO.txt`.)*
+The Google Drive folder holds the full source code (excluding build and database artifacts) along with `README.md`, `ARCHITECTURE.md`, `AI_WORKFLOW.md`, `SUBMISSION.md`, `WALKTHROUGH_VIDEO.txt`, and the walkthrough video.
 
----
+## Test accounts for sharing
 
-## Seeded Test Accounts (For Testing Sharing Flows)
-
-All three accounts are seeded automatically on first boot and share the same password: **`ajaia-demo-2026`**.
+Three accounts are seeded automatically on first boot and share the password `ajaia-demo-2026`.
 
 | Name | Email | Password |
 | :--- | :--- | :--- |
@@ -23,15 +21,11 @@ All three accounts are seeded automatically on first boot and share the same pas
 | Maya Patel | `maya@ajaia.test` | `ajaia-demo-2026` |
 | Liam Chen | `liam@ajaia.test` | `ajaia-demo-2026` |
 
-You can sign in via the email/password form, use the one-click demo buttons on the login screen, or switch users directly from the **Active account** dropdown in the top header to verify `Owner`, `Editor`, `Viewer`, and unshared access behavior.
+You can sign in with email and password, click a seeded user on the login screen, or switch users from the Active account dropdown in the header to test owner, editor, viewer, and unshared access. Two starter documents are also seeded on first run: `Product Scope Notes` (owned by Ruchit, shared with Maya as editor) and `Team Onboarding Checklist` (owned by Maya, shared with Ruchit as viewer).
 
-Two starter documents are also seeded on first run (`Product Scope Notes` owned by Ruchit and shared with Maya as Editor; `Team Onboarding Checklist` owned by Maya and shared with Ruchit as Viewer).
+## Running locally
 
----
-
-## Local Setup and Run Instructions
-
-**Requirements:** Node.js 20+ and npm. Zero external paid services or databases required.
+Requirements: Node.js 20 or newer and npm. No external database or paid service is needed.
 
 1. Install dependencies:
    ```bash
@@ -46,45 +40,34 @@ Two starter documents are also seeded on first run (`Product Scope Notes` owned 
    npm run build
    npm start
    ```
-4. Run TypeScript checks and the automated API integration tests:
+4. Run TypeScript checks and the API integration tests:
    ```bash
    npm run typecheck
    npm test
    ```
 
----
+## What is working
 
-## What Is Working End to End
+Users can create blank documents, rename titles inline, delete documents they own, filter by All accessible, Owned by me, or Shared with me, and search by title. The Tiptap editor supports normal text, headings 1 through 3, bold, italic, underline, bulleted and numbered lists, undo/redo, and clear formatting. Edits autosave on a 700 ms debounce and can also be saved manually with Save now or `Ctrl+S`.
 
-- **Document creation and rich-text editing:** Create blank documents, rename titles inline, delete owned documents, filter by ownership (`All accessible`, `Owned by me`, `Shared with me`), and search by title. The Tiptap editor supports Normal text, Heading 1 to 3, Bold, Italic, Underline, Bulleted lists, Numbered lists, Undo/Redo, and Clear formatting, with 700 ms debounced autosave plus explicit `Save now` / `Ctrl+S`.
-- **File upload and import:** Supports `.txt`, `.md`, and `.docx` files up to 2 MB (clearly stated in both the UI and `README.md`). Users can upload a file from the workspace to create a new editable document, or import directly into an open draft (`Append` or `Replace`). Unsupported file types and oversized files are rejected with clear `400` validation errors.
-- **Sharing and server-enforced permissions:** Document owners can share by email with `Editor` or `Viewer` roles, update roles, and revoke access. Permissions are enforced in Express route handlers (`owner`, `editor`, `viewer`, `403 Forbidden` for unauthorized edits/shares/deletes) as well as in the UI (`View only` mode).
-- **Persistence and input safety:** Documents, users, and shares persist in SQLite (`better-sqlite3`, WAL mode) across page refreshes and server restarts. All rich-text saves and imported HTML pass through a strict `sanitize-html` tag allowlist with attributes stripped.
-- **Automated testing:** `tests/api.test.ts` runs 6 integration tests (Vitest + Supertest against an isolated in-memory SQLite DB) covering auth rejection, invalid login, create/rename/edit/reopen persistence, owner/editor/viewer/revoked sharing rules, `.md`/`.txt` import plus `.pdf` rejection, and XSS sanitization.
+File import accepts `.txt`, `.md`, and `.docx` files up to 2 MB, with the limits shown in both the upload modal and `README.md`. You can upload a file from the workspace to create a new document or import it into an open draft in append or replace mode. Unsupported extensions and oversized files return `400` validation errors.
 
----
+Owners can share documents by email with editor or viewer roles, update roles, or remove access. Express route handlers check permissions on the server and return `403 Forbidden` when a viewer or unshared user attempts an unauthorized edit, share, or delete. Documents, users, and shares persist in SQLite (`better-sqlite3` in WAL mode) across refreshes and restarts, and all saved or imported HTML passes through a `sanitize-html` tag allowlist with attributes stripped.
 
-## What Is Incomplete / Intentionally Deprioritized
+`tests/api.test.ts` runs 6 Vitest and Supertest integration tests against an isolated in-memory SQLite database covering unauthenticated access, invalid login, create/rename/edit/reopen persistence, owner/editor/viewer/revoked permissions, `.md` and `.txt` imports plus `.pdf` rejection, and XSS sanitization.
 
-To deliver a reliable, tested product slice within the 4 to 6 hour timebox, I intentionally deprioritized:
+## What was deprioritized
 
-- Real-time multi-cursor presence and WebSocket synchronization (chose single-writer debounced autosave instead).
-- Document version history and revision restore.
-- Inline comments or suggestion mode.
-- Exporting documents out to PDF or Markdown.
-- External cloud object storage for raw binary attachments.
+To finish a tested slice inside the 4 to 6 hour timebox, I skipped real-time WebSocket multi-cursor presence, document version history, inline comments, PDF/Markdown export, and external object storage for raw binary attachments.
 
----
+## What I would build next (with 2 to 4 more hours)
 
-## What I Would Build Next (With Another 2 to 4 Hours)
+1. Optimistic concurrency on `PATCH /api/docs/:id` using a version or `updatedAt` check that returns `409 Conflict` when two editors overlap, instead of last-write-wins.
+2. Revision snapshots in a `document_versions` table so users can browse and restore earlier drafts.
+3. Markdown and PDF export directly from the editor top bar.
 
-1. **Optimistic concurrency detection:** Add a version or `updatedAt` check on `PATCH /api/docs/:id` that returns `409 Conflict` when two editors overwrite each other, prompting a reload/merge instead of last-write-wins.
-2. **Version history snapshots:** Persist periodic drafts in a `document_versions` table so users can inspect or restore earlier versions.
-3. **Markdown and PDF export:** Add clean download options directly from the editor top bar.
+## Architecture and AI workflow notes
 
----
+In `ARCHITECTURE.md`, I chose React 19, Vite, TypeScript, Tiptap, Express, Zod, Multer, `marked`, `mammoth`, `sanitize-html`, and SQLite. Storing sanitized HTML lets browser edits and imported `.txt`, `.md`, and `.docx` drafts share one storage and rendering path.
 
-## Architecture and AI Workflow Summary
-
-- **Architecture (`ARCHITECTURE.md`):** Built with React 19, Vite, TypeScript, Tiptap, Express, Zod, Multer, `marked`, `mammoth`, `sanitize-html`, and SQLite. Storing sanitized HTML allows browser edits and imported `.txt`/`.md`/`.docx` drafts to share one storage and rendering pipeline.
-- **AI Workflow (`AI_WORKFLOW.md`):** Used an AI coding assistant to scaffold Express routes, TypeScript configs, and Supertest boilerplate. During verification, I caught and fixed an infinite autosave loop caused by Tiptap's `setEditable(editable)` firing `onUpdate` before content hydration finished (fixed via `emitUpdate = false` and separate load hydration tracking), fixed a 375 px mobile header overflow on the account switcher, tightened `sanitize-html` to disallow all attributes, and fixed a Windows-incompatible `NODE_ENV` script in `package.json`.
+In `AI_WORKFLOW.md`, I used an AI coding assistant to scaffold Express routes, TypeScript configs, and Supertest boilerplate, and ran a contrast script that caught a low-contrast muted color (`#8A847A` at 3.43:1, replaced with `#57534E` at 7.05:1). During verification, I fixed an infinite Tiptap autosave loop caused by `setEditable(editable)` firing `onUpdate` before hydration (resolved with `emitUpdate = false` and separate hydration sequence tracking), fixed a 375 px mobile header overflow on the account switcher, stripped all HTML attributes in `sanitize-html`, removed a Windows-incompatible `NODE_ENV` script from `package.json`, and pinned Node `22.14.0` plus `--include=dev` in `render.yaml` for Render builds.
